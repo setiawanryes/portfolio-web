@@ -1,15 +1,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --bg-color: #f8fafc;
-  --text-main: #1e293b;
-  --text-muted: #64748b;
-  --accent-gold: #b4860b;
-  --accent-blue: #0ea5e9;
-  --glass-bg: rgba(255, 255, 255, 0.65);
-  --glass-border: 1px solid rgba(255, 255, 255, 0.8);
-  --glass-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+  --bg-color: #0b1e16; /* Hijau cemara malam */
+  --text-main: #f8fafc; /* Putih salju */
+  --text-muted: #cbd5e1;
+  --accent-gold: #eab308; /* Emas terang */
+  --accent-red: #dc2626; /* Merah menyala */
+  --glass-bg: rgba(20, 45, 34, 0.55);
+  --glass-border: 1px solid rgba(234, 179, 8, 0.25);
+  --glass-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
 }
+
 
 * {
   margin: 0;
@@ -19,12 +20,14 @@
 }
 
 body {
-  background: var(--bg-color);
+  background: radial-gradient(circle at top right, #fef3c7 0%, var(--bg-color) 45%, #e8f5e9 100%);
+  background-attachment: fixed;
   color: var(--text-main);
   line-height: 1.6;
   overflow-x: hidden;
   position: relative;
   width: 100%;
+  min-height: 100vh;
 }
 
 img {

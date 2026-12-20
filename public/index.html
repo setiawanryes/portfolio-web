@@ -1102,6 +1102,68 @@
     </div>
   </section>
 
+  <canvas id="snow-canvas"></canvas>
+
+<script>
+  const canvas = document.getElementById('snow-canvas');
+  const ctx = canvas.getContext('2d');
+
+  let width = canvas.width = window.innerWidth;
+  let height = canvas.height = window.innerHeight;
+
+  window.addEventListener('resize', () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  });
+
+  // Atur jumlah butiran salju
+  const flakeCount = 70;
+  const flakes = [];
+
+  for (let i = 0; i < flakeCount; i++) {
+    flakes.push({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 3 + 1,      // Ukuran butiran
+      d: Math.random() * 1 + 0.5,    // Kecepatan jatuh
+      wind: Math.random() * 0.5 - 0.25
+    });
+  }
+
+  function drawSnow() {
+    ctx.clearRect(0, 0, width, height);
+    // Gunakan warna putih transparan (untuk tema terang bisa diganti rgba(200, 215, 225, 0.7))
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+    ctx.beginPath();
+
+    for (let i = 0; i < flakeCount; i++) {
+      const f = flakes[i];
+      ctx.moveTo(f.x, f.y);
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
+    }
+
+    ctx.fill();
+    moveSnow();
+    requestAnimationFrame(drawSnow);
+  }
+
+  function moveSnow() {
+    for (let i = 0; i < flakeCount; i++) {
+      const f = flakes[i];
+      f.y += f.d;
+      f.x += f.wind + Math.sin(f.y * 0.01) * 0.3;
+
+      if (f.y > height) {
+        flakes[i] = { ...f, x: Math.random() * width, y: -5 };
+      }
+      if (f.x > width) f.x = 0;
+      if (f.x < 0) f.x = width;
+    }
+  }
+
+  drawSnow();
+</script>
+
   <script>
     /* 1. FUNGSI GLOBAL (Bisa dipanggil dari HTML) */
     function togglePopup(popupId) {
