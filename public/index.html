@@ -24,10 +24,25 @@
 </head>
 
 <body>
+<audio id="xmas-audio" src="images/audio/christmas-jingle.mp3" loop preload="none"></audio>
+
+
 
 <header>
   <div class="bg-liquid-1"></div>
   <div class="bg-liquid-2"></div>
+  <div class="xmas-audio-widget" aria-label="Kontrol musik Natal">
+  <button
+    type="button"
+    id="xmas-audio-toggle"
+    class="xmas-audio-btn"
+    aria-pressed="false"
+    title="Putar Jingle Natal"
+  >
+    <i class="fas fa-music" aria-hidden="true"></i>
+    <span class="xmas-audio-label">Jingle</span>
+  </button>
+</div>
 
   <nav class="glass-navbar desktop-only">
 
@@ -1250,6 +1265,68 @@
   })();
 </script>
 
+<script>
+  (() => {
+    const audio = document.getElementById('xmas-audio');
+    const toggleBtn = document.getElementById('xmas-audio-toggle');
+    if (!audio || !toggleBtn) return;
+
+    const labelEl = toggleBtn.querySelector('.xmas-audio-label');
+    const iconEl = toggleBtn.querySelector('i');
+    audio.volume = 0.25; // Volume latar yang nyaman
+
+    function isChristmasTheme() {
+      return document.documentElement.dataset.theme === 'christmas';
+    }
+
+    function syncButtonUI() {
+      const playing = !audio.paused;
+      toggleBtn.classList.toggle('is-playing', playing);
+      toggleBtn.setAttribute('aria-pressed', String(playing));
+      toggleBtn.title = playing ? 'Hentikan Jingle Natal' : 'Putar Jingle Natal';
+
+      if (labelEl) labelEl.textContent = playing ? 'Pause' : 'Jingle';
+      if (iconEl) {
+        iconEl.className = playing ? 'fas fa-pause' : 'fas fa-music';
+      }
+    }
+
+    async function toggleAudio() {
+      if (!isChristmasTheme()) return;
+
+      try {
+        if (audio.paused) {
+          await audio.play();
+        } else {
+          audio.pause();
+        }
+      } catch (err) {
+        console.warn('Audio gagal diputar:', err);
+      }
+      syncButtonUI();
+    }
+
+    function handleThemeChange() {
+      if (!isChristmasTheme() && !audio.paused) {
+        audio.pause();
+        audio.currentTime = 0;
+        syncButtonUI();
+      }
+    }
+
+    toggleBtn.addEventListener('click', toggleAudio);
+    audio.addEventListener('play', syncButtonUI);
+    audio.addEventListener('pause', syncButtonUI);
+
+    const observer = new MutationObserver(handleThemeChange);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme']
+    });
+
+    syncButtonUI();
+  })();
+</script>
   <script>
     /* 1. FUNGSI GLOBAL (Bisa dipanggil dari HTML) */
     function togglePopup(popupId) {
