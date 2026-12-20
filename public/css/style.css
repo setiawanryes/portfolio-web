@@ -20,14 +20,12 @@
 }
 
 body {
-  background: radial-gradient(circle at top right, #fef3c7 0%, var(--bg-color) 45%, #e8f5e9 100%);
-  background-attachment: fixed;
+  background: var(--bg-color);
   color: var(--text-main);
   line-height: 1.6;
   overflow-x: hidden;
   position: relative;
   width: 100%;
-  min-height: 100vh;
 }
 
 #snow-canvas {
