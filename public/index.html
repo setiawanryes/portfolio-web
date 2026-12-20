@@ -1102,66 +1102,80 @@
     </div>
   </section>
 
-  <canvas id="snow-canvas"></canvas>
+<canvas id="snow-canvas"></canvas>
 
 <script>
-  const canvas = document.getElementById('snow-canvas');
-  const ctx = canvas.getContext('2d');
+  (() => {
+    const canvas = document.getElementById('snow-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
 
-  let width = canvas.width = window.innerWidth;
-  let height = canvas.height = window.innerHeight;
+    // Palet selaras dengan variabel tema Natal sebelumnya
+    const colors = ['#dc2626', '#eab308', '#15803d'];
 
-  window.addEventListener('resize', () => {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-  });
-
-  // Atur jumlah butiran salju
-  const flakeCount = 70;
-  const flakes = [];
-
-  for (let i = 0; i < flakeCount; i++) {
-    flakes.push({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      r: Math.random() * 3 + 1,      // Ukuran butiran
-      d: Math.random() * 1 + 0.5,    // Kecepatan jatuh
-      wind: Math.random() * 0.5 - 0.25
-    });
-  }
-
-  function drawSnow() {
-    ctx.clearRect(0, 0, width, height);
-    // Gunakan warna putih transparan (untuk tema terang bisa diganti rgba(200, 215, 225, 0.7))
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
-    ctx.beginPath();
-
-    for (let i = 0; i < flakeCount; i++) {
-      const f = flakes[i];
-      ctx.moveTo(f.x, f.y);
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    ctx.fill();
-    moveSnow();
-    requestAnimationFrame(drawSnow);
-  }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
 
-  function moveSnow() {
-    for (let i = 0; i < flakeCount; i++) {
-      const f = flakes[i];
-      f.y += f.d;
-      f.x += f.wind + Math.sin(f.y * 0.01) * 0.3;
+    const count = 65;
+    const sprinkles = Array.from({ length: count }, (_, i) => ({
+      x: Math.random() * window.innerWidth,
+      y: -Math.random() * window.innerHeight, // Masuk bertahap dari atas
+      w: Math.random() * 5 + 4,               // Panjang batang sprinkle
+      h: Math.random() * 2.2 + 1.8,             // Tebal sprinkle
+      speedY: Math.random() * 1.15 + 0.55,
+      drift: Math.random() * 0.6 - 0.3,
+      angle: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.05,
+      phase: Math.random() * Math.PI * 2,
+      color: colors[i % colors.length],
+      alpha: Math.random() * 0.3 + 0.65
+    }));
 
-      if (f.y > height) {
-        flakes[i] = { ...f, x: Math.random() * width, y: -5 };
+    function draw() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+
+      ctx.clearRect(0, 0, w, h);
+
+      for (const s of sprinkles) {
+        s.phase += 0.025;
+        s.y += s.speedY;
+        s.x += s.drift + Math.sin(s.phase) * 0.35;
+        s.angle += s.spin;
+
+        if (s.y - s.w > h) {
+          s.y = -s.w - Math.random() * 24;
+          s.x = Math.random() * w;
+        }
+        if (s.x > w + 12) s.x = -12;
+        if (s.x < -12) s.x = w + 12;
+
+        ctx.save();
+        ctx.translate(s.x, s.y);
+        ctx.rotate(s.angle);
+        ctx.globalAlpha = s.alpha;
+        ctx.fillStyle = s.color;
+
+        // Batang sprinkle dengan ujung membulat
+        const r = s.h / 2;
+        ctx.beginPath();
+        ctx.roundRect(-s.w / 2, -s.h / 2, s.w, s.h, r);
+        ctx.fill();
+        ctx.restore();
       }
-      if (f.x > width) f.x = 0;
-      if (f.x < 0) f.x = width;
-    }
-  }
 
-  drawSnow();
+      requestAnimationFrame(draw);
+    }
+
+    draw();
+  })();
 </script>
 
   <script>
