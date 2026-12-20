@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
-:root {
+:root,
+[data-theme="default"] {
   --bg-color: #f8fafc;
   --text-main: #1e293b;
   --text-muted: #64748b;
@@ -11,38 +12,44 @@
   --glass-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
 }
 
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Poppins', sans-serif;
+[data-theme="christmas"] {
+  --bg-color: #fdfbf7;
+  --text-main: #1b2e23;
+  --text-muted: #5c6b63;
+  --accent-gold: #c59b27;
+  --accent-blue: #b91c1c;
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: 1px solid rgba(197, 155, 39, 0.25);
+  --glass-shadow: 0 10px 40px rgba(27, 46, 35, 0.08);
 }
 
-body {
-  background: var(--bg-color);
-  color: var(--text-main);
-  line-height: 1.6;
-  overflow-x: hidden;
-  position: relative;
-  width: 100%;
+/* Sembunyikan elemen & canvas Natal saat bukan Desember */
+html:not([data-theme="christmas"]) .xmas-lights,
+html:not([data-theme="christmas"]) .xmas-badge,
+html:not([data-theme="christmas"]) #snow-canvas {
+  display: none;
 }
-/* Memastikan lampu bisa menggantung rapi di bawah navbar */
-.glass-navbar {
+
+/* Gradasi & aksen aktif HANYA saat data-theme="christmas" */
+[data-theme="christmas"] body {
+  background: radial-gradient(circle at top right, #fef3c7 0%, var(--bg-color) 45%, #e8f5e9 100%);
+  background-attachment: fixed;
+}
+
+[data-theme="christmas"] .glass-navbar {
   position: relative;
   overflow: visible;
 }
 
-/* Warna lembut liquid background agar bernuansa Natal */
-.bg-liquid-1 {
+[data-theme="christmas"] .bg-liquid-1 {
   background: radial-gradient(circle, rgba(185, 28, 28, 0.22), transparent 70%);
 }
-.bg-liquid-2 {
+
+[data-theme="christmas"] .bg-liquid-2 {
   background: radial-gradient(circle, rgba(21, 128, 61, 0.22), transparent 70%);
 }
 
-/* Ikon kecil di samping logo */
-.nav-logo .xmas-badge {
+[data-theme="christmas"] .nav-logo .xmas-badge {
   color: #b91c1c;
   font-size: 0.7em;
   margin-left: 6px;
@@ -51,26 +58,27 @@ body {
   transform: rotate(12deg);
 }
 
-/* Aksen aktif & tombol CTA di navbar */
-.nav-links a.active-link {
+[data-theme="christmas"] .nav-links a.active-link {
   color: #b91c1c;
 }
-.nav-links a.active-link::after {
+
+[data-theme="christmas"] .nav-links a.active-link::after {
   background: linear-gradient(90deg, #b91c1c, #eab308);
 }
 
-.btn-nav-primary {
+[data-theme="christmas"] .btn-nav-primary {
   background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
   color: #fff;
   border: 1px solid rgba(234, 179, 8, 0.45);
   box-shadow: 0 6px 18px rgba(185, 28, 28, 0.25);
 }
-.btn-nav-primary:hover {
+
+[data-theme="christmas"] .btn-nav-primary:hover {
   box-shadow: 0 8px 24px rgba(234, 179, 8, 0.35);
 }
 
 /* Untaian lampu Natal (fairy lights) */
-.xmas-lights {
+[data-theme="christmas"] .xmas-lights {
   position: absolute;
   left: 24px;
   right: 24px;
@@ -81,7 +89,7 @@ body {
   z-index: 2;
 }
 
-.xmas-lights span {
+[data-theme="christmas"] .xmas-lights span {
   width: 7px;
   height: 7px;
   border-radius: 50%;
@@ -90,17 +98,19 @@ body {
   animation: xmas-twinkle 1.8s infinite ease-in-out;
 }
 
-.xmas-lights span:nth-child(3n + 1) {
+[data-theme="christmas"] .xmas-lights span:nth-child(3n + 1) {
   background: #dc2626;
   box-shadow: 0 0 8px rgba(220, 38, 38, 0.9);
   animation-delay: 0s;
 }
-.xmas-lights span:nth-child(3n + 2) {
+
+[data-theme="christmas"] .xmas-lights span:nth-child(3n + 2) {
   background: #15803d;
   box-shadow: 0 0 8px rgba(21, 128, 61, 0.9);
   animation-delay: 0.6s;
 }
-.xmas-lights span:nth-child(3n) {
+
+[data-theme="christmas"] .xmas-lights span:nth-child(3n) {
   background: #eab308;
   box-shadow: 0 0 8px rgba(234, 179, 8, 0.9);
   animation-delay: 1.2s;
@@ -117,16 +127,16 @@ body {
   }
 }
 
-/* Aksen Natal di mobile dock */
-.dock-item.active {
+[data-theme="christmas"] .dock-item.active {
   color: #b91c1c;
 }
 
-.dock-fab.hire-btn-main {
+[data-theme="christmas"] .dock-fab.hire-btn-main {
   background: linear-gradient(135deg, #b91c1c 0%, #15803d 100%);
   border: 1.5px solid rgba(234, 179, 8, 0.7);
   box-shadow: 0 8px 20px rgba(185, 28, 28, 0.3);
 }
+
 #snow-canvas {
   position: fixed;
   inset: 0;
@@ -135,6 +145,23 @@ body {
   pointer-events: none;
   z-index: 9999;
 }
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+  width: 100%;
+}
+
 
 img {
   max-width: 100%;
