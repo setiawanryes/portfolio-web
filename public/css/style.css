@@ -27,7 +27,106 @@ body {
   position: relative;
   width: 100%;
 }
+/* Memastikan lampu bisa menggantung rapi di bawah navbar */
+.glass-navbar {
+  position: relative;
+  overflow: visible;
+}
 
+/* Warna lembut liquid background agar bernuansa Natal */
+.bg-liquid-1 {
+  background: radial-gradient(circle, rgba(185, 28, 28, 0.22), transparent 70%);
+}
+.bg-liquid-2 {
+  background: radial-gradient(circle, rgba(21, 128, 61, 0.22), transparent 70%);
+}
+
+/* Ikon kecil di samping logo */
+.nav-logo .xmas-badge {
+  color: #b91c1c;
+  font-size: 0.7em;
+  margin-left: 6px;
+  vertical-align: super;
+  display: inline-block;
+  transform: rotate(12deg);
+}
+
+/* Aksen aktif & tombol CTA di navbar */
+.nav-links a.active-link {
+  color: #b91c1c;
+}
+.nav-links a.active-link::after {
+  background: linear-gradient(90deg, #b91c1c, #eab308);
+}
+
+.btn-nav-primary {
+  background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+  color: #fff;
+  border: 1px solid rgba(234, 179, 8, 0.45);
+  box-shadow: 0 6px 18px rgba(185, 28, 28, 0.25);
+}
+.btn-nav-primary:hover {
+  box-shadow: 0 8px 24px rgba(234, 179, 8, 0.35);
+}
+
+/* Untaian lampu Natal (fairy lights) */
+.xmas-lights {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: -6px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.xmas-lights span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #eab308;
+  box-shadow: 0 0 8px rgba(234, 179, 8, 0.9);
+  animation: xmas-twinkle 1.8s infinite ease-in-out;
+}
+
+.xmas-lights span:nth-child(3n + 1) {
+  background: #dc2626;
+  box-shadow: 0 0 8px rgba(220, 38, 38, 0.9);
+  animation-delay: 0s;
+}
+.xmas-lights span:nth-child(3n + 2) {
+  background: #15803d;
+  box-shadow: 0 0 8px rgba(21, 128, 61, 0.9);
+  animation-delay: 0.6s;
+}
+.xmas-lights span:nth-child(3n) {
+  background: #eab308;
+  box-shadow: 0 0 8px rgba(234, 179, 8, 0.9);
+  animation-delay: 1.2s;
+}
+
+@keyframes xmas-twinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* Aksen Natal di mobile dock */
+.dock-item.active {
+  color: #b91c1c;
+}
+
+.dock-fab.hire-btn-main {
+  background: linear-gradient(135deg, #b91c1c 0%, #15803d 100%);
+  border: 1.5px solid rgba(234, 179, 8, 0.7);
+  box-shadow: 0 8px 20px rgba(185, 28, 28, 0.3);
+}
 #snow-canvas {
   position: fixed;
   inset: 0;
