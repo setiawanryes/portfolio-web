@@ -194,6 +194,63 @@ html:not([data-theme="christmas"]) #snow-canvas {
   box-shadow: 0 8px 22px rgba(185, 28, 28, 0.3);
 }
 
+/* 1. Cegah section tertutup navbar saat klik #home, #contact, dll */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+section[id],
+[id="home"],
+[id="about"],
+[id="portfolio"],
+[id="galery"],
+[id="contact"] {
+  scroll-margin-top: 96px;
+}
+
+/* 2. Desktop navbar tetap stay di atas saat scroll */
+@media (min-width: 769px) {
+  header .glass-navbar.desktop-only {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1140px, calc(100% - 32px));
+    z-index: 1000;
+  }
+}
+
+/* 3. Mobile dock tetap stay di bawah */
+@media (max-width: 768px) {
+  header .mobile-dock-container.mobile-only {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 14px;
+    z-index: 1000;
+    pointer-events: none;
+  }
+
+  header .mobile-dock-container.mobile-only .glass-dock {
+    pointer-events: auto;
+  }
+}
+
+/* 4. Pastikan widget audio tidak menabrak navbar/dock */
+[data-theme="christmas"] .xmas-audio-widget {
+  position: fixed;
+  right: 20px;
+  bottom: 96px;
+  z-index: 1001;
+}
+
+@media (min-width: 769px) {
+  [data-theme="christmas"] .xmas-audio-widget {
+    bottom: 24px;
+  }
+}
+
 * {
   margin: 0;
   padding: 0;
